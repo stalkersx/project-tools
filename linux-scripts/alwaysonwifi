@@ -1,0 +1,6 @@
+#!/bin/bash
+
+offpowersave(){
+  [[ $(nmcli c show "$1" | grep powersave | awk '{print $2}') -eq 2 ]] && echo "! sudah disetel" || { nmcli c modify "$1" 802-11-wireless.powersave 2; nmcli c down "$1"; nmcli c up "$1"; }
+}
+[ -z $1 ] && echo "usage : alwaysonwifi | ssid" || offpowersave "$1"

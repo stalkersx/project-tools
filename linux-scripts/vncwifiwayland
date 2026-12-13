@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# value
+interface=wlan0
+port=5900
+get_ip=$(ip a | grep "$interface" | grep inet | awk '{print $2}' | cut -d '/' -f 1)
+
+# check installed
+which wayvnc > /dev/null || { echo "! you're need wayvnc installed"; exit; }
+
+# print client
+echo "
+FOR CONNECT CLIENT
+- ipaddress: $get_ip
+- port: 5900
+- user: $(whoami)
+"
+
+# check ip local
+[ -z $get_ip ] && { echo "! check your wifi connections"; exit; } || WAYVNC_AUDIO=0 wayvnc $get_ip $port
