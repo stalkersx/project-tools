@@ -1,0 +1,31 @@
+#!/bin/bash
+
+# variabel used
+file_env=~/.aliasvarenv
+shell=$(basename $SHELL)
+getshell=~/.${shell}rc
+
+# check file
+[ ! -f "$file_env" ] && touch $file_env
+
+# check connect shell
+[ -z "$getshell" ] && echo "! default shell not found" && exit
+[ ! -f "$getshell" ] && echo "! file <$getshell> not found" && exit
+[ -z "$(cat $getshell | grep $file_env)" ] && echo -e "#auto set alias and variabel\n. $file_env > /dev/null" >> $getshell
+
+# check parameter setvar & set alias
+getvar(){
+  [ -z "$(echo $1 | grep =)" ] && echo "usage : source aliasactive -set [nameVar=value|alias nameFunc=command]" && return 1
+  local var=$(echo $1 | cut -d '=' -f 1)
+  cat $file_env | grep "$var" > /dev/null && echo "! name var/func already used" && return 1
+  return 0
+}
+
+# parameter
+selesai=1
+[[ $1 == '-set' ]] && [ "$2" ] && [ -z "$3" ] && selesai=0 && getvar "$2" && echo -e "$2" >> $file_env
+[[ $1 == "-list" ]] && [ -z "$2" ] && selesai=0 && echo "==== Name Alias And Variabel ====" && cat $file_env | grep "=" | cut -d '=' -f 1 | awk '{ if ( $2 ){ print "[" $1 "] " $2 } else { print "[var] " $1} }'
+[[ $1 == '-del' ]] && [ "$2" ] && [ -z "$3" ] && selesai=0 && getdel="$2" && ( cat $file_env | grep "$2=" > /dev/null && sed -i "/$2\=/d" $file_env || echo "! name <$2> alias or variabel unknown")
+[[ -z "$1" ]] || [[ $selesai -eq 1 ]] && echo "usage : source aliasactive [-set|-list|-del] [alias nameFunc=command/nameVar=value|null|name]"
+[[ $0 == "aliasactive" ]] && source $file_env > /dev/null && [ "$getdel" ] && unalias $getdel 2>/dev/null
+unset getdel selesai shell getshell file_env

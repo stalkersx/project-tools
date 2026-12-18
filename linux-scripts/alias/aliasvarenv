@@ -1,0 +1,5 @@
+alias tmp='ls ~/Templates/'
+ls ~/
+ls ~
+ls ~
+alias termselect=sudo update-alternatives --config x-terminal-emulator
