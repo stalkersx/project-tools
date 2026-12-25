@@ -1,19 +1,57 @@
 #!/bin/bash
 
+gambarx="
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⣿⣵⣾⣷⡧⠭⠛⣟⣏⠛⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⣯⣿⡿⣿⣿⡯⢖⢂⠀⠠⢻⣶⠄⠈⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⡳⠋⢋⣵⠾⡫⠷⠏⢣⡶⠀⠀⢄⠛⠆⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣟⠍⢀⡴⠛⠡⠊⠀⢠⠞⠫⠐⠀⠘⠐⠈⠀⠀⠀⠀⠀⠙⣯⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠑⠡⠊⡀⠀⠀⠀⠈⠀⠀⠀⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣟⣯⡐⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡞⣶⣣⠀⠀⠀⡄⠀⠀⠀⠀⠀⠀⢹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢇⠁⠀⠀⠀⠀⠀⠀⠀⠀⣠⣿⣽⣿⡷⠀⠈⠀⣿⠀⡄⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣏⠀⠠⠄⠀⠀⠀⠀⠀⠀⠰⠿⣿⣿⣿⣇⠀⡀⢉⡿⢠⣷⠃⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣻⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⡼⠀⠒⠀⠀⠀⠀⠀⠀⢰⡲⠦⣤⣈⣙⢻⡄⠃⣴⠃⠾⠿⠆⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢱⡇⠀⠀⠀⠀⠀⠂⠀⣰⣄⣀⡀⠠⡙⡿⣿⣿⣶⣿⠶⠶⣶⡄⠀⠀⠀⠀⣸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣼⠇⠀⠀⠀⠀⠀⠀⢠⢷⣿⣿⣿⣿⡿⡑⣿⣿⣿⣥⢤⣼⣀⠁⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⠏⡌⠀⠀⠀⠀⠈⠀⠀⣎⣿⣾⣿⣿⣿⠗⣹⣼⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⡿⣼⡡⠀⠀⠀⠀⠀⠀⠠⣟⣾⣿⣿⣿⣧⣜⠃⣿⡿⣿⣿⣿⣿⣿⠃⠀⠀⠀⢄⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⡷⠃⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⣷⡈⠛⢛⡛⠟⠿⠿⣗⣿⣿⠏⠀⠀⠀⣰⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣏⣿⡃⢠⠂⠀⠀⠀⠀⠀⠀⠀⠹⡿⣿⣷⣎⣞⣫⣗⣱⣿⣿⠿⠃⠀⠀⠀⠄⣣⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣻⣿⡟⠀⡎⠀⠀⠀⠀⠀⠀⠀⠀⢣⣤⠘⢿⣿⣿⣿⣿⡿⡟⠁⠀⠀⠀⠀⠀⠐⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⡃⠚⢀⠃⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣶⣭⣿⣯⣿⣿⡇⡀⠀⠀⠀⠀⠀⢛⣿⣿⣧⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣧⣇⠃⣸⡇⠀⠀⠀⠀⠀⠀⡁⠐⢿⣿⣿⣿⣿⣿⣿⣿⣷⡇⠀⠠⠄⡠⠔⣚⣘⣛⣛⢿⣾⣯⣻⡿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+"
+
 if [ ! -f "$(which tgpt-linux-amd64)" ];then
-	echo "! terminal gpt not installed" && exit
+        echo "! terminal gpt not installed" && exit
 fi
 
-if ! [ -z "$1" ];then
-	tgpt-linux-amd64 "$1, pakai bahasa indonesia"
+perintah=("ls","pwd","mkdir","touch","echo")
+identitas=("lisa","assisten virtual")
+aturan="panggil bos, jawab maks 3 baris pendek bahasa indonesia, jangan tambah atau kurangi apapun di format, balas harus sesuai format"
+format="nama: obrolan: perintah:"
+prompt="kamu $identitas $aturan $format, hanya boleh pakai alat : $perintah, jika tugas ada tuliskan perintah yang lengkap di format, jika obrolan perintah kosongkan aja, bos :"
+
+# asking ai
+askai(){
+	echo "$gambarx"
+        local gettext=$(tgpt-linux-amd64 "$prompt $1")
+        echo $gettext | cut -d ':' -f 3 | sed 's/perintah//'
+        echo -e "\n"
+        local getcmd=$(echo $gettext | cut -d ':' -f 4)
+        [ -n "$getcmd" ] && tgpt-linux-amd64 -s "jalankan $getcmd"
+        unset gettext getcmd
+}
+
+if [ "$1" ] && [ -z "$2" ];then
+        askai "$1"
 else
-	while [ true ]; do
-		clear
-		read -p "[?] questions : " ask
-		tgpt-linux-amd64 "$ask, pakai bahasa indonesia"
-		read -p "[q] Please [enter] for continue ... " tnya
-		if [[ $tnya == "q" ]];then
-			break
-		fi
-	done
+        while [ true ]; do
+                clear
+                read -p "[?] question : " ask
+		askai "$ask"
+                read -p "[q] Please [enter] for continue ... " tnya
+                if [[ $tnya == "q" ]];then
+                        break
+                fi
+        done
 fi
